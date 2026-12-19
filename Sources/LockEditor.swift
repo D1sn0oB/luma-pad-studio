@@ -10,6 +10,7 @@ struct LockEditor: View {
     @State private var sheet: Slot?
     @State private var selected = "clock"
     @State private var failed = false
+    @State private var photoChanged = false
     private enum Slot: Int, Identifiable {
         case clock, widgets, wall
         var id: Int { rawValue }
@@ -59,7 +60,7 @@ struct LockEditor: View {
                     switch slot {
                     case .clock: settings
                     case .widgets: WidgetEditor(layout: $draft)
-                    case .wall: Form { IslandWallpaper(layout: $draft, images: $photos, page: 0, staged: true) }.navigationTitle("锁屏壁纸")
+                    case .wall: Form { IslandWallpaper(layout: $draft, images: $photos, page: 0, staged: true) { photoChanged = true } }.navigationTitle("锁屏壁纸")
                     }
                 }.toolbar { ToolbarItem(placement: .confirmationAction) { Button("完成") { sheet = nil } } }
             }.presentationDetents([.medium, .large])
@@ -115,7 +116,7 @@ struct LockEditor: View {
     private func close() { onDone?(); dismiss() }
     private func commit() {
         do {
-            if photos[0] !== images[0] {
+            if photoChanged {
                 try islandSaveWall(photos[0], page: 0)
                 images[0] = photos[0]
             }

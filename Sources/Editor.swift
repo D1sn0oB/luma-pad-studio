@@ -79,6 +79,7 @@ struct IslandWallpaper: View {
     @Binding var images: [UIImage?]
     let page: Int
     var staged = false
+    var onPhotoChange: (() -> Void)? = nil
     @State private var item: PhotosPickerItem?
     @State private var failed = false
     var body: some View {
@@ -120,6 +121,7 @@ struct IslandWallpaper: View {
         do {
             if !staged { try islandSaveWall(photo, page: page) }
             images[page] = photo
+            onPhotoChange?()
             if photo != nil { layout.wall[page] = 4 }
             else if layout.wall[page] == 4 { layout.wall[page] = page }
             failed = false

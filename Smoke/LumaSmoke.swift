@@ -31,13 +31,17 @@ final class LumaSmoke: XCTestCase {
         icons.tap()
         XCTAssertTrue(app.buttons["添加图标"].waitForExistence(timeout:8))
         app.buttons["添加图标"].tap()
-        app.buttons["自定义图标"].tap()
         XCTAssertTrue(app.textFields["显示名称"].waitForExistence(timeout:8))
         let field = app.textFields["显示名称"]
         field.tap()
         field.typeText(String(repeating:XCUIKeyboardKey.delete.rawValue,count:4)+"Preview")
         app.buttons["完成"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Preview"].waitForExistence(timeout:8))
+        let preview = app.staticTexts["Preview"]
+        for _ in 0..<6 {
+            if preview.exists { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(preview.waitForExistence(timeout:8))
         snap("04-custom-icons")
         XCUIDevice.shared.orientation = .portrait
         snap("05-portrait")

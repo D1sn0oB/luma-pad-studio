@@ -7,13 +7,8 @@ struct IconEditor: View {
     var body: some View {
         List {
             Section {
-                Menu {
-                    Button("自定义图标", systemImage: "sparkles") { draft = AppItem(title: "新图标", symbol: "sparkles") }
-                    ForEach(titles.indices, id: \.self) { i in
-                        Button(titles[i], systemImage: glyphs[i]) {
-                            draft = AppItem(title: titles[i], symbol: glyphs[i], action: i, tint: i)
-                        }
-                    }
+                Button {
+                    draft = AppItem(title: "新图标", symbol: "sparkles")
                 } label: { Label("添加图标", systemImage: "plus.circle.fill") }
                 EditButton()
             }

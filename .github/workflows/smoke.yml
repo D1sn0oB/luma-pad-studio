@@ -37,6 +37,9 @@ jobs:
         run: |
           mkdir -p Shots
           xcrun xcresulttool export attachments --path Result.xcresult --output-path Shots || true
+          xcrun xcresulttool get test-results summary --path Result.xcresult --format json > Shots/summary.json || true
+          cat Shots/summary.json || true
+          xcrun simctl io "$SIM_ID" screenshot Shots/simulator.png || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

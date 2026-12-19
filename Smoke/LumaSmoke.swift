@@ -2,7 +2,7 @@ import XCTest
 
 final class LumaSmoke: XCTestCase {
     func snap(_ name:String) {
-        let shot = XCTAttachment(screenshot:XCUIApplication().screenshot())
+        let shot = XCTAttachment(screenshot:XCUIScreen.main.screenshot())
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
@@ -22,8 +22,13 @@ final class LumaSmoke: XCTestCase {
         XCTAssertTrue(app.staticTexts["你的星屿"].waitForExistence(timeout:8))
         snap("03-desktop")
         app.buttons["布置"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["桌面图标"].waitForExistence(timeout:8))
-        app.buttons["桌面图标"].tap()
+        let icons = app.buttons["editIcons"]
+        for _ in 0..<4 {
+            if icons.exists && icons.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(icons.waitForExistence(timeout:8))
+        icons.tap()
         XCTAssertTrue(app.buttons["添加图标"].waitForExistence(timeout:8))
         app.buttons["添加图标"].tap()
         app.buttons["自定义图标"].tap()

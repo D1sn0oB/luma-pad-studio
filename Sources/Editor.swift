@@ -15,19 +15,19 @@ struct Editor: View {
                 Text("模拟锁屏").tag(0)
                 Text("桌面").tag(1)
             }.pickerStyle(.segmented)
-            IslandWallpaper(layout: $layout, images: $images, page: page).id(page)
             Section {
                 if page == 0 {
                     Button { lock = true } label: { Label("编辑模拟锁屏", systemImage: "clock") }
                 } else {
                     NavigationLink { IconEditor(layout: $layout) } label: {
                         Label("桌面图标", systemImage: "square.grid.2x2")
-                    }
+                    }.accessibilityIdentifier("editIcons")
                 }
                 NavigationLink { WidgetEditor(layout: $layout, page: page) } label: {
                     Label(page == 0 ? "锁屏小组件" : "桌面小组件", systemImage: "rectangle.grid.1x2")
                 }
             }
+            IslandWallpaper(layout: $layout, images: $images, page: page).id(page)
             if page == 1 {
                 Section("图标外观") {
                     Picker("风格", selection: $layout.ink) {

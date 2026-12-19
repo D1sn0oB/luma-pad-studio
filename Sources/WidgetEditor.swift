@@ -13,12 +13,11 @@ struct WidgetEditor: View {
             Section {
                 Menu {
                     Button("自定义文字", systemImage: "textformat") {
-                        draft = WidgetItem(kind: 10, title: "随笔", text: "你好，星屿")
+                        draft = WidgetItem(kind: 10, title: "今日心情", text: "慢下来，也很好")
                     }
                     ForEach(widgets, id: \.self) { i in
-                        Button(titles[i], systemImage: glyphs[i]) {
-                            draft = WidgetItem(kind: i, title: titles[i], symbol: glyphs[i], tint: i)
-                        }
+                        let preset = WidgetItem.preset(i)
+                        Button(preset.title, systemImage: preset.symbol) { draft = preset }
                     }
                 } label: { Label("添加小组件", systemImage: "plus.circle.fill") }
                 EditButton()

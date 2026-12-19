@@ -39,7 +39,6 @@ struct Editor: View {
                 }
             }
             Section {
-                Text("星屿 · 独立界面模拟").font(.headline)
                 Text("只改变应用内的外观，不会修改系统锁屏或桌面。照片和布局保存在本机。").font(.footnote)
                 Button("恢复默认布局", role: .destructive) { reset = true }
             }

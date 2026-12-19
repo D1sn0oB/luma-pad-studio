@@ -114,18 +114,20 @@ struct Mini: View {
         }
     }
     var colors: some View {
-        VStack(alignment:.leading,spacing:18) {
-            Text("一抹颜色").font(.largeTitle.weight(.light))
-            Text("点选配色，应用到桌面的玻璃图标。").font(.subheadline).foregroundStyle(.secondary)
-            ForEach(0..<3,id:\.self) { choice in
+        let sample = layout.apps.first ?? AppItem(title: "图标", symbol: "sparkles")
+        return VStack(alignment: .leading, spacing: 18) {
+            Text("图标外观").font(.largeTitle.weight(.light))
+            Text("选择一种风格，应用到桌面图标。").font(.subheadline).foregroundStyle(.secondary)
+            ForEach(0..<3, id: \.self) { choice in
                 Button { layout.ink = choice; dismiss() } label: {
-                    HStack(spacing:15) {
-                        ForEach(0..<4,id:\.self) { i in
-                            Image(systemName:glyphs[i]).foregroundStyle(choice == 2 ? hues[i] : .white).font(.title2).frame(width:49,height:49).glassEffect(.regular.tint(choice == 1 ? hues[i].opacity(0.5) : .clear),in:.rect(cornerRadius:17))
-                        }
-                    }.padding(16).frame(maxWidth:.infinity)
+                    HStack(spacing: 15) {
+                        ForEach(0..<3, id: \.self) { _ in AppGlyph(item: sample, style: choice, size: 54) }
+                        Spacer()
+                        Text(["原生彩色", "液态玻璃", "深色简约"][choice]).font(.headline)
+                        Image(systemName: "chevron.right").font(.caption).opacity(0.5)
+                    }.padding(16).frame(maxWidth: .infinity)
+                    .glassEffect(in: .rect(cornerRadius: 22))
                 }.buttonStyle(.plain)
-                Text(["透明玻璃","彩色染色","彩色符号"][choice]).font(.caption).foregroundStyle(.secondary)
             }
         }
     }

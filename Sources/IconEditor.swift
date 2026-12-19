@@ -29,7 +29,7 @@ struct IconEditor: View {
                     layout.apps.remove(atOffsets: offsets)
                     for file in files { discard(file) }
                 }
-            } footer: { Text("点按修改，左滑删除，进入编辑后拖动排序。图标只打开星屿内的工具或说明卡片。") }
+            } footer: { Text("点按修改，左滑删除，进入编辑后拖动排序。图标只打开应用内的工具或演示页面。可在编辑页打开“在程序坞中显示”。") }
         }
         .navigationTitle("桌面图标").navigationBarTitleDisplayMode(.inline)
         .sheet(item: $draft) { app in
@@ -81,7 +81,7 @@ private struct IslandIconForm: View {
                 } footer: { Text("照片只保存在本机，最长边为 512 像素。") }
                 if photo == nil && item.photo == nil {
                     IslandSymbolPicker(symbol: $item.symbol, tint: $item.tint)
-                    if style == 0 { Text("透明风格的符号为白色。切换为染色或彩色符号即可显示所选颜色。").font(.footnote) }
+                    if style == 0 { Text("原生风格使用彩色渐变图标，可在桌面外观中切换为液态玻璃或深色简约。").font(.footnote) }
                 }
             }
             .navigationTitle("编辑图标").navigationBarTitleDisplayMode(.inline)

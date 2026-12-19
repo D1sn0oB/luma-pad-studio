@@ -62,9 +62,9 @@ private struct IslandIconForm: View {
                     HStack(spacing: 15) {
                         if let photo {
                             Image(uiImage: photo).resizable().scaledToFill().frame(width: 66, height: 66).clipShape(.rect(cornerRadius: 21))
-                        } else { AppGlyph(item: item, style: style) }
+                        } else { AppGlyph(item: item, style: style).accessibilityHidden(true) }
                         TextField("显示名称", text: $item.title)
-                    }
+                    }.accessibilityElement(children: .contain)
                     Picker("打开内容", selection: $item.action) {
                         Text("说明卡片").tag(-1)
                         ForEach(titles.indices, id: \.self) { i in Text(titles[i]).tag(i) }

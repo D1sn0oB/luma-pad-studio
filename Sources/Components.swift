@@ -8,12 +8,12 @@ struct ClockFace:View {
     var face:Text { Text(stamp(date,"HH:mm")).font(.system(size:size,weight:layout.font == 1 ? .semibold : .thin,design:layout.font == 2 ? .serif : .rounded)).monospacedDigit() }
     var body: some View {
         face
-            .foregroundStyle(LinearGradient(colors:[color.opacity(0.85),color.opacity(layout.clockGlass ? 0.25 : 0.8),color.opacity(0.85)],startPoint:.topLeading,endPoint:.bottomTrailing))
+            .foregroundStyle(LinearGradient(colors:[color.opacity(0.98),color.opacity(layout.clockGlass ? 0.58 : 0.95),color.opacity(0.94)],startPoint:.topLeading,endPoint:.bottomTrailing))
             .overlay {
                 if layout.clockGlass {
                     face.foregroundStyle(.white.opacity(0.05))
                         .glassEffect(.regular.tint(color.opacity(0.18)),in:.rect(cornerRadius:0))
-                        .mask(face)
+                        .mask(face).blendMode(.screen)
                 }
             }
             .shadow(color:color.opacity(0.22),radius:0.7,y:-0.7)

@@ -50,7 +50,7 @@ struct LayoutData: Codable, Equatable {
     var panels = [[WidgetItem.preset(2),WidgetItem.preset(8)],[WidgetItem.preset(0),WidgetItem.preset(2),WidgetItem.preset(5)]]
     var apps = (0...9).map { AppItem(title:titles[$0],symbol:glyphs[$0],action:$0,tint:$0) }
     var ink = 0
-    var font = 0
+    var font = 1
     var labels = true
     var shade = 0.1
     var clockSize = 1.0

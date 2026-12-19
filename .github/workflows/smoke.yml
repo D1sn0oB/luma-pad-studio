@@ -40,10 +40,19 @@ jobs:
           xcrun xcresulttool get test-results summary --path Result.xcresult --format json > Shots/summary.json || true
           cat Shots/summary.json || true
           xcrun simctl io "$SIM_ID" screenshot Shots/simulator.png || true
+      - name: Collect crash diagnostics
+        if: failure()
+        run: |
+          mkdir -p Diag
+          find ~/Library/Logs/DiagnosticReports -type f -mmin -90 -name 'Luma*' -exec cp {} Diag/ \; || true
+          find ~/Library/Developer/CoreSimulator/Devices/$SIM_ID/data/Library/Logs -type f -mmin -90 -name '*.ips' -exec cp {} Diag/ \; || true
+          ls -la Diag || true
+          for f in Diag/*.ips; do echo "### $f"; head -c 4500 "$f"; echo; done || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: simulator-results
           path: |
             Shots
+            Diag
             Result.xcresult

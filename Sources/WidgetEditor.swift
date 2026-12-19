@@ -26,7 +26,7 @@ struct WidgetEditor: View {
                 ForEach(layout.panels[page]) { widget in
                     Button { draft = widget } label: {
                         HStack {
-                            Image(systemName: widget.symbol).font(.title2).foregroundStyle(hues[widget.tint])
+                            Image(systemName: widget.symbol).font(.title2).foregroundStyle(hues[max(0, min(hues.count - 1, widget.tint))])
                                 .frame(width: 44, height: 44).glassEffect(in: .rect(cornerRadius: 14))
                             VStack(alignment: .leading) {
                                 Text(widget.title).font(.headline)
@@ -56,33 +56,8 @@ struct WidgetEditor: View {
 struct IslandPanelPreview: View {
     let item: WidgetItem
     let date: Date
-    private var value: String {
-        switch item.kind {
-        case 0: return stamp(date, "d日 EEE")
-        case 1: return stamp(date, "HH:mm")
-        case 2: return "22°  晴"
-        case 5: return "25:00"
-        case 8: return phase(date)
-        default: return item.text
-        }
-    }
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            Label(item.title, systemImage: item.symbol).font(.caption.weight(.medium))
-            Text(value).font(.system(size: 24, weight: .light, design: .rounded)).minimumScaleFactor(0.6)
-            Text(item.detail.isEmpty ? hint : item.detail).font(.caption2).opacity(0.7)
-        }.lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).padding(18).frame(height: 112)
-            .glassEffect(.regular.tint(hues[item.tint].opacity(0.1)), in: .rect(cornerRadius: 26))
-    }
-    private var hint: String {
-        switch item.kind {
-        case 0: return stamp(date, "yyyy年M月")
-        case 1: return "设备本地时间"
-        case 2: return "示例天气 · 非实况"
-        case 5: return "专注计时预览"
-        case 8: return "月相估算"
-        default: return "自定义组件"
-        }
+        LockWidgetCard(item: item, date: date, end: 0).frame(height: 86)
     }
 }
 

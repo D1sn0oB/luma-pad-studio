@@ -31,11 +31,11 @@ struct Editor: View {
             if page == 1 {
                 Section("图标外观") {
                     Picker("风格", selection: $layout.ink) {
-                        Text("透明").tag(0)
-                        Text("染色").tag(1)
-                        Text("彩色符号").tag(2)
+                        Text("原生").tag(0)
+                        Text("液态玻璃").tag(1)
+                        Text("深色简约").tag(2)
                     }.pickerStyle(.segmented)
-                    Toggle("显示名称", isOn: $layout.labels)
+                    Toggle("显示图标名称", isOn: $layout.labels)
                 }
             }
             Section {

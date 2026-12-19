@@ -10,6 +10,7 @@ struct IconEditor: View {
                 Button {
                     draft = AppItem(title: "新图标", symbol: "sparkles")
                 } label: { Label("添加图标", systemImage: "plus.circle.fill") }
+                .accessibilityIdentifier("addIconButton")
                 EditButton()
             }
             Section {
@@ -66,9 +67,10 @@ private struct IslandIconForm: View {
                         TextField("显示名称", text: $item.title).accessibilityIdentifier("iconTitleField")
                     }.accessibilityElement(children: .contain)
                     Picker("打开内容", selection: $item.action) {
-                        Text("说明卡片").tag(-1)
+                        Text("演示页面").tag(-1)
                         ForEach(titles.indices, id: \.self) { i in Text(titles[i]).tag(i) }
                     }
+                    Toggle("在程序坞中显示", isOn: $item.inDock)
                 }
                 Section {
                     PhotosPicker(selection: $pick, matching: .images) {
@@ -115,20 +117,20 @@ private struct IslandIconForm: View {
 struct IslandSymbolPicker: View {
     @Binding var symbol: String
     @Binding var tint: Int
-    private let colors = ["红色", "靛蓝", "青色", "薄荷绿", "蓝绿", "橙色", "紫色", "粉色", "蓝色", "灰色"]
-    private let symbols = glyphs + ["sparkles", "heart.fill", "leaf.fill", "sun.max.fill", "book.fill", "music.note", "camera.fill", "gamecontroller.fill", "pawprint.fill", "airplane", "cup.and.saucer.fill", "globe", "star.fill", "bolt.fill"]
+    private let colors = Array(hueNames.prefix(hues.count))
+    private let symbols = glyphs + ["video.fill", "folder.fill", "checklist", "map.fill", "house.fill", "camera.fill", "a.circle.fill", "pencil.and.outline", "gearshape.fill", "safari.fill", "envelope.fill", "music.note", "person.crop.circle.fill", "sparkles", "heart.fill", "leaf.fill", "sun.max.fill", "book.fill", "gamecontroller.fill", "pawprint.fill", "airplane", "cup.and.saucer.fill", "globe", "star.fill", "bolt.fill", "photo.fill", "cloud.sun.fill", "timer", "die.face.5.fill", "paintpalette.fill", "moon.stars.fill"]
     var body: some View {
         Section("系统符号") {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 44))]) {
                 ForEach(Array(Set(symbols)).sorted(), id: \.self) { name in
                     Button { symbol = name } label: {
                         Image(systemName: name).font(.title2).frame(width: 44, height: 44)
-                            .foregroundStyle(hues[tint]).background(symbol == name ? Color.white.opacity(0.18) : .clear, in: .rect(cornerRadius: 12))
+                            .foregroundStyle(hues[max(0, min(hues.count - 1, tint))]).background(symbol == name ? Color.white.opacity(0.18) : .clear, in: .rect(cornerRadius: 12))
                     }.buttonStyle(.plain)
                 }
             }
             Picker("颜色", selection: $tint) {
-                ForEach(hues.indices, id: \.self) { i in Text(colors[i]).tag(i) }
+                ForEach(hues.indices, id: \.self) { i in Text(colors[min(i, colors.count - 1)]).tag(i) }
             }
         }
     }

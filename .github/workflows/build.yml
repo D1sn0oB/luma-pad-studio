@@ -1,0 +1,32 @@
+name: Build iPad
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -quiet -project Luma.xcodeproj -scheme Luma -configuration Release -destination 'generic/platform=iOS' -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY='-' -derivedDataPath Build build
+          mkdir Payload
+          cp -R Build/Build/Products/Release-iphoneos/Luma.app Payload/
+          file Payload/Luma.app/Luma
+          zip -qr Luma.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luma-ipad
+          path: Luma.ipa

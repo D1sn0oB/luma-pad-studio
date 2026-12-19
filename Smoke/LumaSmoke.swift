@@ -34,8 +34,14 @@ final class LumaSmoke: XCTestCase {
         icons.tap()
         XCTAssertTrue(app.buttons["添加图标"].waitForExistence(timeout: 8))
         app.buttons["添加图标"].tap()
-        XCTAssertTrue(app.textFields["显示名称"].waitForExistence(timeout: 8))
-        let field = app.textFields["显示名称"]
+        sleep(2)
+        snap("debug-after-add")
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "hierarchy-after-add"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        let field = app.textFields["iconTitleField"]
+        XCTAssertTrue(field.waitForExistence(timeout: 8))
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "Preview")
         app.buttons["完成"].firstMatch.tap()

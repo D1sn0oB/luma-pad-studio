@@ -63,7 +63,7 @@ private struct IslandIconForm: View {
                         if let photo {
                             Image(uiImage: photo).resizable().scaledToFill().frame(width: 66, height: 66).clipShape(.rect(cornerRadius: 21))
                         } else { AppGlyph(item: item, style: style).accessibilityHidden(true) }
-                        TextField("显示名称", text: $item.title)
+                        TextField("显示名称", text: $item.title).accessibilityIdentifier("iconTitleField")
                     }.accessibilityElement(children: .contain)
                     Picker("打开内容", selection: $item.action) {
                         Text("说明卡片").tag(-1)

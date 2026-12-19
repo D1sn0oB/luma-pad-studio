@@ -2,8 +2,12 @@ import SwiftUI
 
 struct WidgetEditor: View {
     @Binding var layout: LayoutData
-    @State var page: Int = 0
+    @State var page: Int
     @State private var draft: WidgetItem?
+    init(layout: Binding<LayoutData>, page: Int = 0) {
+        _layout = layout
+        _page = State(initialValue: page)
+    }
     var body: some View {
         List {
             Section {

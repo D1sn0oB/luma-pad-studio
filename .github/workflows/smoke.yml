@@ -1,0 +1,46 @@
+name: Simulator check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate test project
+        run: |
+          command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          xcodegen generate --spec smoke.yml
+          xcrun simctl list devices available --json > devices.json
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open('devices.json'))
+          for runtime,devices in d['devices'].items():
+              for item in devices:
+                  if item.get('isAvailable') and 'iPad' in item['name']:
+                      with open(os.environ['GITHUB_ENV'],'a') as f:f.write('SIM_ID='+item['udid']+'\n')
+                      print(item['name'],runtime)
+                      raise SystemExit(0)
+          raise SystemExit('No iPad simulator')
+          PY
+      - name: Test UI
+        run: |
+          xcrun simctl boot "$SIM_ID" || true
+          xcrun simctl bootstatus "$SIM_ID" -b
+          xcodebuild -quiet -project Luma.xcodeproj -scheme LumaSmoke -configuration Debug -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath SimBuild -resultBundlePath Result.xcresult CODE_SIGNING_ALLOWED=NO test
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p Shots
+          xcrun xcresulttool export attachments --path Result.xcresult --output-path Shots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-results
+          path: |
+            Shots
+            Result.xcresult

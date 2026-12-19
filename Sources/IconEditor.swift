@@ -125,7 +125,7 @@ struct IslandSymbolPicker: View {
     var body: some View {
         Section("系统符号") {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 44))]) {
-                ForEach(symbols, id: \.self) { name in
+                ForEach(Array(Set(symbols)).sorted(), id: \.self) { name in
                     Button { symbol = name } label: {
                         Image(systemName: name).font(.title2).frame(width: 44, height: 44)
                             .foregroundStyle(hues[tint]).background(symbol == name ? Color.white.opacity(0.18) : .clear, in: .rect(cornerRadius: 12))

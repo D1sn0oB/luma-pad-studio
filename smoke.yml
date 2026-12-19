@@ -1,0 +1,23 @@
+include: [project.yml]
+targets:
+  LumaSmoke:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Smoke]
+    dependencies:
+      - target: Luma
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.lumapad.smoke
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        TARGETED_DEVICE_FAMILY: '2'
+        TEST_TARGET_NAME: Luma
+schemes:
+  LumaSmoke:
+    build:
+      targets:
+        Luma: all
+        LumaSmoke: [test]
+    test:
+      targets: [LumaSmoke]
